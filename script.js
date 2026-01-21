@@ -1,14 +1,22 @@
-const mainContainer = document.querySelector("#container");
+const mainContainer = document.querySelector("#main-container");
 
-for (let i = 0; i < (16 * 16); i++) {
+let gridSize = 16;
+
+for (let i = 0; i < (gridSize * gridSize); i++) {
     const box = document.createElement("div");
     box.style.width = "calc(100% / 16)";
-    box.style.height = "100px";
-    box.style.border = "2px solid red";
+    box.style.border = "1px solid red";
+    box.style.aspectRatio = "1 / 1";
     mainContainer.appendChild(box);
 }
 
-mainContainer.style.display = "flex";
-mainContainer.style.flexWrap = "wrap";
-mainContainer.style.margin = "0px";
-mainContainer.style.padding = "0px";
+const mainContainerStyle = {
+    display: "flex",
+    flexWrap: "wrap",
+    backgroundColor: "gray",
+    border: "10px solid blue",
+    width: "95vmin",
+    height: "95vmin"
+}
+
+Object.assign(mainContainer.style, mainContainerStyle);

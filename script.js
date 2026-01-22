@@ -29,12 +29,11 @@ Object.assign(mainContainer.style, mainContainerStyle);
 // gridContainer is used to wrap the grid and adjust the size of the boxes using aspect ratio
 const gridContainer = document.querySelector("#grid-container");
 
-// This variable needs to be editable in the future by the user to define the grid size
-let gridSize = 16;
-
 // Create the grid boxes and asign the style before being appended
 function generateGrid(gridSize) {
+    
     for (let i = 0; i < (gridSize * gridSize); i++) {
+        console.log(gridSize); // FOR TESTING - Add a prompt inside the function for testing?
         const gridBox = document.createElement("div");
         gridBox.classList.add("grid-box");
 
@@ -52,7 +51,7 @@ function generateGrid(gridSize) {
     Object.assign(gridContainer.style, gridContainerStyle);
 }
 
-generateGrid(gridSize);
+generateGrid(gridSize = 16);
 
 // Event listener for the boxes in the grid
 const boxes = document.querySelectorAll(".grid-box");
@@ -71,3 +70,11 @@ button.setAttribute("type", "button");
 Object.assign(button.style, buttonStyle);
 
 mainContainer.insertBefore(button, gridContainer);
+
+// Event listener for creating a new grid using the button
+button.addEventListener("click", () => {
+    gridContainer.innerHTML = "";
+
+    let newGridSize = Number(prompt("Chose the size of the grid: "));
+    generateGrid(newGridSize);
+});

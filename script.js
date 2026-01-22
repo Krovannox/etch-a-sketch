@@ -1,22 +1,43 @@
-const mainContainer = document.querySelector("#main-container");
-
-let gridSize = 16;
-
-for (let i = 0; i < (gridSize * gridSize); i++) {
-    const box = document.createElement("div");
-    box.style.width = "calc(100% / 16)";
-    box.style.border = "1px solid red";
-    box.style.aspectRatio = "1 / 1";
-    mainContainer.appendChild(box);
-}
-
+// Object styles
 const mainContainerStyle = {
     display: "flex",
-    flexWrap: "wrap",
-    backgroundColor: "gray",
-    border: "10px solid blue",
-    width: "95vmin",
-    height: "95vmin"
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh"
 }
 
+const gridContainerStyle = {
+    display: "flex",
+    flexWrap: "wrap",
+    border: "5px solid black",
+    width: "90vmin",
+    height: "90vmin"
+}
+
+// mainContainer is used to align the gridContainer in the center of the page using flexbox
+const mainContainer = document.querySelector("#main-container");
 Object.assign(mainContainer.style, mainContainerStyle);
+
+// gridContainer is used to wrap the grid and adjust the size of the boxes using aspect ratio
+const gridContainer = document.querySelector("#grid-container");
+
+// This variable needs to be editable in the future by the user to define the grid size
+let gridSize = 16;
+
+// Create the grid boxes and asign the style before being appended
+for (let i = 0; i < (gridSize * gridSize); i++) {
+    const gridBox = document.createElement("div");
+
+    const gridBoxStyle = {
+        backgroundColor: "gray",
+        border: "1px solid green",
+        width: `calc(100% / ${gridSize})`,
+        aspectRatio: "1 / 1",
+    }
+
+    Object.assign(gridBox.style, gridBoxStyle);
+
+    gridContainer.appendChild(gridBox);
+}
+
+Object.assign(gridContainer.style, gridContainerStyle);

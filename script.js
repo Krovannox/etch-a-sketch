@@ -53,11 +53,19 @@ function generateGrid(gridSize) {
 
 generateGrid(gridSize = 16);
 
+// RGB randomizer
+function randomizeRGB() {
+    let r = Math.floor(Math.random() * 266);
+    let g = Math.floor(Math.random() * 266);
+    let b = Math.floor(Math.random() * 266);
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 // Event listener for the boxes in the grid
 gridContainer.addEventListener("mouseover", (e) => {
     if (!e.target.classList.contains("grid-box")) return;
 
-    e.target.style.backgroundColor = "black";
+    e.target.style.backgroundColor = randomizeRGB();
 });
 
 // Create button for changing the grid size and insert it in mainContainer before the the gridContainer

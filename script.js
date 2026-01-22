@@ -13,8 +13,9 @@ const gridContainerStyle = {
     display: "flex",
     flexWrap: "wrap",
     border: "5px solid black",
-    width: "90vmin",
-    height: "90vmin"
+    width: "80vmin",
+    height: "80vmin",
+    flex: "0 1 auto"
 }
 
 // mainContainer is used to align the gridContainer in the center of the page using flexbox
@@ -60,7 +61,7 @@ button.textContent = "Change the grid size";
 button.setAttribute("type", "button");
 
 const buttonStyle = {
-    padding: "5px",
+    padding: "15px",
 }
 
 Object.assign(button.style, buttonStyle);

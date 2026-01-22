@@ -18,6 +18,10 @@ const gridContainerStyle = {
     flex: "0 1 auto"
 }
 
+const buttonStyle = {
+    padding: "15px",
+}
+
 // mainContainer is used to align the gridContainer in the center of the page using flexbox
 const mainContainer = document.querySelector("#main-container");
 Object.assign(mainContainer.style, mainContainerStyle);
@@ -29,22 +33,26 @@ const gridContainer = document.querySelector("#grid-container");
 let gridSize = 16;
 
 // Create the grid boxes and asign the style before being appended
-for (let i = 0; i < (gridSize * gridSize); i++) {
-    const gridBox = document.createElement("div");
-    gridBox.classList.add("grid-box");
+function generateGrid(gridSize) {
+    for (let i = 0; i < (gridSize * gridSize); i++) {
+        const gridBox = document.createElement("div");
+        gridBox.classList.add("grid-box");
 
-    const gridBoxStyle = {
-        border: "1px solid green",
-        width: `calc(100% / ${gridSize})`,
-        aspectRatio: "1 / 1",
+        const gridBoxStyle = {
+            border: "1px solid green",
+            width: `calc(100% / ${gridSize})`,
+            aspectRatio: "1 / 1",
+        }
+
+        Object.assign(gridBox.style, gridBoxStyle);
+
+        gridContainer.appendChild(gridBox);
     }
 
-    Object.assign(gridBox.style, gridBoxStyle);
-
-    gridContainer.appendChild(gridBox);
+    Object.assign(gridContainer.style, gridContainerStyle);
 }
 
-Object.assign(gridContainer.style, gridContainerStyle);
+generateGrid(gridSize);
 
 // Event listener for the boxes in the grid
 const boxes = document.querySelectorAll(".grid-box");
@@ -59,10 +67,6 @@ boxes.forEach((box) => {
 const button = document.createElement("button");
 button.textContent = "Change the grid size";
 button.setAttribute("type", "button");
-
-const buttonStyle = {
-    padding: "15px",
-}
 
 Object.assign(button.style, buttonStyle);
 

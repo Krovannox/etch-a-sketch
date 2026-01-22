@@ -1,9 +1,12 @@
 // Object styles
 const mainContainerStyle = {
     display: "flex",
+    flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
-    height: "100vh"
+    height: "100vh",
+    border: "5px solid red",
+    gap: "5px"
 }
 
 const gridContainerStyle = {
@@ -50,3 +53,16 @@ boxes.forEach((box) => {
         box.style.backgroundColor = "black";
     });
 });
+
+// Create button for changing the grid size and insert it in mainContainer before the the gridContainer
+const button = document.createElement("button");
+button.textContent = "Change the grid size";
+button.setAttribute("type", "button");
+
+const buttonStyle = {
+    padding: "5px",
+}
+
+Object.assign(button.style, buttonStyle);
+
+mainContainer.insertBefore(button, gridContainer);

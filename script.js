@@ -54,12 +54,10 @@ function generateGrid(gridSize) {
 generateGrid(gridSize = 16);
 
 // Event listener for the boxes in the grid
-const boxes = document.querySelectorAll(".grid-box");
-boxes.forEach((box) => {
-    box.addEventListener("mouseenter", (e) => {
-        console.log("Entering box");
-        box.style.backgroundColor = "black";
-    });
+gridContainer.addEventListener("mouseover", (e) => {
+    if (!e.target.classList.contains("grid-box")) return;
+
+    e.target.style.backgroundColor = "black";
 });
 
 // Create button for changing the grid size and insert it in mainContainer before the the gridContainer

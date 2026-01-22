@@ -71,8 +71,12 @@ mainContainer.insertBefore(button, gridContainer);
 
 // Event listener for creating a new grid using the button
 button.addEventListener("click", () => {
-    gridContainer.innerHTML = "";
-
     let newGridSize = Number(prompt("Chose the size of the grid: "));
-    generateGrid(newGridSize);
+    
+    if (newGridSize > 100) {
+        alert("The maximum size allowed is 100");
+    } else {
+        gridContainer.innerHTML = "";
+        generateGrid(newGridSize);
+    }    
 });

@@ -27,9 +27,9 @@ let gridSize = 16;
 // Create the grid boxes and asign the style before being appended
 for (let i = 0; i < (gridSize * gridSize); i++) {
     const gridBox = document.createElement("div");
+    gridBox.classList.add("grid-box");
 
     const gridBoxStyle = {
-        backgroundColor: "gray",
         border: "1px solid green",
         width: `calc(100% / ${gridSize})`,
         aspectRatio: "1 / 1",
@@ -41,3 +41,12 @@ for (let i = 0; i < (gridSize * gridSize); i++) {
 }
 
 Object.assign(gridContainer.style, gridContainerStyle);
+
+// Event listener for the boxes in the grid
+const boxes = document.querySelectorAll(".grid-box");
+boxes.forEach((box) => {
+    box.addEventListener("mouseenter", (e) => {
+        console.log("Entering box");
+        box.style.backgroundColor = "black";
+    });
+});

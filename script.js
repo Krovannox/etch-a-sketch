@@ -11,18 +11,27 @@ const mainContainerStyle = {
 const gridContainerStyle = {
     display: "flex",
     flexWrap: "wrap",
-    border: "5px solid black",
+    border: "5px solid #4f8f6f",
+    backgroundColor: "white",
     width: "80vmin",
     height: "80vmin",
     flex: "0 1 auto"
 }
 
 const buttonStyle = {
-    padding: "5px",
+    backgroundColor: "#ACE1AF",
+    color: "#043927",
+    border: "none",
+    padding: "8px 14px",
+    fontWeight: "600",
+    borderRadius: "6px",
+    cursor: "pointer"
 }
 
 const pageTitleStyle = {
     margin: "0",
+    color: "#D0F0C0",
+    letterSpacing: "2px"
 }
 
 // mainContainer is used to align the gridContainer in the center of the page using flexbox
@@ -41,7 +50,7 @@ function generateGrid(gridSize = 16) {
         gridBox.classList.add("grid-box");
 
         const gridBoxStyle = {
-            border: "1px solid  rgb(171, 171, 171)",
+            border: "1px solid  #D0F0C0",
             width: `calc(100% / ${gridSize})`,
             aspectRatio: "1 / 1",
         }
@@ -82,6 +91,7 @@ gridContainer.addEventListener("mouseover", (e) => {
 const button = document.createElement("button");
 button.textContent = "Change the grid size";
 button.setAttribute("type", "button");
+button.setAttribute("id", "button-grid");
 
 Object.assign(button.style, buttonStyle);
 
@@ -100,7 +110,7 @@ button.addEventListener("click", () => {
 });
 
 const pageTitle = document.createElement("h1");
-pageTitle.textContent = "ETCH A SKETCH";
+pageTitle.textContent = "ETCH-A-SKETCH";
 Object.assign(pageTitle.style, pageTitleStyle)
 
 mainContainer.insertBefore(pageTitle, button);

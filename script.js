@@ -33,7 +33,7 @@ Object.assign(mainContainer.style, mainContainerStyle);
 const gridContainer = document.querySelector("#grid-container");
 
 // Create the grid boxes and assign the style before being appended
-function generateGrid(gridSize) {
+function generateGrid(gridSize = 16) {
     
     for (let i = 0; i < (gridSize * gridSize); i++) {
         console.log(gridSize);
@@ -54,7 +54,7 @@ function generateGrid(gridSize) {
     Object.assign(gridContainer.style, gridContainerStyle);
 }
 
-generateGrid(gridSize = 16);
+generateGrid();
 
 // RGB randomizer
 function randomizeRGB() {

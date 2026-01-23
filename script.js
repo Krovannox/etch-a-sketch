@@ -66,6 +66,10 @@ gridContainer.addEventListener("mouseover", (e) => {
     if (!e.target.classList.contains("grid-box")) return;
 
     e.target.style.backgroundColor = randomizeRGB();
+
+    if (e.target.style.opacity <= 0.9) {
+        e.target.style.opacity = +e.target.style.opacity + 0.1;
+    }
 });
 
 // Create button for changing the grid size and insert it in mainContainer before the the gridContainer

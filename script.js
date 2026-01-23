@@ -5,7 +5,6 @@ const mainContainerStyle = {
     justifyContent: "center",
     alignItems: "center",
     height: "100vh",
-    border: "5px solid red",
     gap: "5px"
 }
 
@@ -19,7 +18,11 @@ const gridContainerStyle = {
 }
 
 const buttonStyle = {
-    padding: "15px",
+    padding: "5px",
+}
+
+const pageTitleStyle = {
+    margin: "0",
 }
 
 // mainContainer is used to align the gridContainer in the center of the page using flexbox
@@ -29,11 +32,11 @@ Object.assign(mainContainer.style, mainContainerStyle);
 // gridContainer is used to wrap the grid and adjust the size of the boxes using aspect ratio
 const gridContainer = document.querySelector("#grid-container");
 
-// Create the grid boxes and asign the style before being appended
+// Create the grid boxes and assign the style before being appended
 function generateGrid(gridSize) {
     
     for (let i = 0; i < (gridSize * gridSize); i++) {
-        console.log(gridSize); // FOR TESTING - Add a prompt inside the function for testing?
+        console.log(gridSize);
         const gridBox = document.createElement("div");
         gridBox.classList.add("grid-box");
 
@@ -55,9 +58,9 @@ generateGrid(gridSize = 16);
 
 // RGB randomizer
 function randomizeRGB() {
-    let r = Math.floor(Math.random() * 266);
-    let g = Math.floor(Math.random() * 266);
-    let b = Math.floor(Math.random() * 266);
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
     return `rgb(${r}, ${g}, ${b})`;
 }
 
@@ -93,5 +96,11 @@ button.addEventListener("click", () => {
     } else {
         gridContainer.innerHTML = "";
         generateGrid(newGridSize);
-    }    
+    }
 });
+
+const pageTitle = document.createElement("h1");
+pageTitle.textContent = "ETCH A SKETCH";
+Object.assign(pageTitle.style, pageTitleStyle)
+
+mainContainer.insertBefore(pageTitle, button);

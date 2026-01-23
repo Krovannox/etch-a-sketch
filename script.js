@@ -91,8 +91,8 @@ mainContainer.insertBefore(button, gridContainer);
 button.addEventListener("click", () => {
     let newGridSize = Number(prompt("Chose the size of the grid: "));
     
-    if (newGridSize > 100) {
-        alert("The maximum size allowed is 100");
+    if (!Number.isInteger(newGridSize) || newGridSize <= 0 || newGridSize > 100) {
+        alert("Please introduce a number between 1 and 100");
     } else {
         gridContainer.innerHTML = "";
         generateGrid(newGridSize);

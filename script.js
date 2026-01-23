@@ -71,10 +71,10 @@ gridContainer.addEventListener("mouseover", (e) => {
     if (!e.target.style.backgroundColor) {
         e.target.style.backgroundColor = randomizeRGB();
     }
-    
 
-    if (e.target.style.opacity <= 0.9) {
-        e.target.style.opacity = +e.target.style.opacity + 0.1;
+    let currentOpacity = Number(e.target.style.opacity) || 0;
+    if (currentOpacity < 1) {
+        e.target.style.opacity = currentOpacity + 0.1;
     }
 });
 

@@ -38,7 +38,7 @@ function generateGrid(gridSize) {
         gridBox.classList.add("grid-box");
 
         const gridBoxStyle = {
-            border: "1px solid green",
+            border: "1px solid  rgb(171, 171, 171)",
             width: `calc(100% / ${gridSize})`,
             aspectRatio: "1 / 1",
         }
@@ -65,7 +65,10 @@ function randomizeRGB() {
 gridContainer.addEventListener("mouseover", (e) => {
     if (!e.target.classList.contains("grid-box")) return;
 
-    e.target.style.backgroundColor = randomizeRGB();
+    if (!e.target.style.backgroundColor) {
+        e.target.style.backgroundColor = randomizeRGB();
+    }
+    
 
     if (e.target.style.opacity <= 0.9) {
         e.target.style.opacity = +e.target.style.opacity + 0.1;
